@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -76,6 +77,15 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  --font-dm: "DM Sans", sans-serif;
+
+  /* custom colors */
+  --color-custom-light-pink: #FFDEC6;
+  --color-custom-orange: #8B4513;
+  --color-custom-light-orange: #FFD700;
+  --color-custom-gray: #282727;
+  --color-custom-dark-orange: #F5914A;
 }
 
 .dark {
@@ -112,11 +122,32 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+
+/* === Custom Utility Classes for Tailwind-Like Usage === */
+.bg-custom-light-pink { background-color: var(--color-custom-light-pink); }
+.bg-custom-orange { background-color: var(--color-custom-orange); }
+.bg-custom-light-orange { background-color: var(--color-custom-light-orange); }
+.bg-custom-dark-orange { background-color: var(--color-custom-dark-orange); }
+.bg-custom-gray { background-color: var(--color-custom-gray); }
+
+.text-custom-light-pink { color: var(--color-custom-light-pink); }
+.text-custom-orange { color: var(--color-custom-orange); }
+.text-custom-light-orange { color: var(--color-custom-light-orange); }
+.text-custom-gray { color: var(--color-custom-gray); }
+
+.border-custom-light-pink { border-color: var(--color-custom-light-pink); }
+.border-custom-orange { border-color: var(--color-custom-orange); }
+.border-custom-light-orange { border-color: var(--color-custom-light-orange); }
+.border-custom-gray { border-color: var(--color-custom-gray); }
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-dm);
   }
+  
 }
