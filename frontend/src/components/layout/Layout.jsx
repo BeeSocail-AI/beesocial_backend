@@ -4,9 +4,9 @@ import Footer from "../Footer";
 
 const Layout = () => {
   return (
-    <div>
+    <div className="bg-white dark:bg-[#1A1A1A] dark:text-white">
     <Navbar />
-    <main className="min-h-screen w-full flex flex-col items-center justify-center bg-red-300">
+    <main className="pt-6">
       <Outlet />
     </main>
     <Footer />

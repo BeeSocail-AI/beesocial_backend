@@ -6,7 +6,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-200 py-4 px-2">
+    <nav className="shadow-sm border-b border-gray-200 dark:border-transparent py-4 px-2">
       <div className="max-w-7xl mx-auto">
         {/* Desktop Layout */}
         <div className="hidden lg:flex items-center justify-between">
@@ -22,7 +22,7 @@ const Navbar = () => {
             </div>
 
             {/* Create Event Button */}
-            <button className="flex items-center space-x-2 text-custom-gray hover:text transition-colors">
+            <button className="flex items-center space-x-2 text-custom-gray dark:text-white">
               <Plus className="w-4 h-4" />
               <span className="font-medium text-lg">Create Event</span>
             </button>
@@ -51,7 +51,7 @@ const Navbar = () => {
           <div className="flex justify-center gap-4">
             <Link
               to="/login"
-              className="inline-block px-6 py-2 text-gray-600 font-medium border border-gray-400 rounded-full hover:bg-gray-100 transition-colors"
+              className="inline-block px-6 py-2 text-gray-600 font-medium border border-gray-400 dark:border-custom-light-orange dark:text-custom-light-orange rounded-full hover:bg-gray-100 transition-colors"
               aria-label="Log in to BeeSocial"
             >
               Log In
