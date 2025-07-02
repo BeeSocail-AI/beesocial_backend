@@ -1,15 +1,8 @@
-import { Routes, Route } from 'react-router-dom'
-import HomePage from './Pages/HomePage'
-import LoginPage from './Pages/LoginPage'
-
+import { RouterProvider } from "react-router-dom";
+import router from "./Routes/Routes.jsx";
 
 function App() {
-  return (
-  <Routes>
-    <Route path="/" element={<HomePage />} />
-    <Route path="/login" element={<LoginPage />} />
-  </Routes>
-  )
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

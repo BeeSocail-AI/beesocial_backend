@@ -45,7 +45,7 @@ export default function BeeSocialLogin() {
           {/* Logo */}
           <div className="flex flex-col items-center justify-center mb-8">
             <div className="flex items-center justify-center mb-2 w-44">
-              <img src="beeSocial.png" alt="logo" className="object-cover" />
+              <img src="images/beeSocial.png" alt="logo" className="object-cover" />
             </div>
 
             {/* Title */}

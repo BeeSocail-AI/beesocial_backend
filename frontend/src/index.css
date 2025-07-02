@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
+@config "../tailwind.config.js";
+/* @custom-variant dark (&:is(.dark *)); */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -112,6 +113,10 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+
+
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -119,4 +124,5 @@
   body {
     @apply bg-background text-foreground;
   }
+  
 }
