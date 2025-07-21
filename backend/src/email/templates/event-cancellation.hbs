@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Event Cancellation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #dc3545; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { padding: 30px; background: #f8f9fa; border-radius: 0 0 8px 8px; }
+        .event-details { 
+            background: white; 
+            padding: 25px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .footer { padding: 20px; text-align: center; font-size: 12px; color: #666; }
+        .apology { background: #fff3cd; padding: 15px; border-radius: 5px; margin: 15px 0; border: 1px solid #ffeaa7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❌ Event Cancelled</h1>
+        </div>
+        <div class="content">
+            <h2>Dear {{name}},</h2>
+            <p>We regret to inform you that the following event has been cancelled:</p>
+            
+            <div class="event-details">
+                <h3>{{eventTitle}}</h3>
+                <p><strong>📅 Original Date:</strong> {{eventDate}}</p>
+                <p><strong>📍 Location:</strong> {{eventLocation}}</p>
+                <p><strong>👨‍💼 Organizer:</strong> {{creatorName}}</p>
+            </div>
+            
+            <div class="apology">
+                <p><strong>We sincerely apologize for any inconvenience this may cause.</strong></p>
+                <p>The organizer will reach out directly if there are any updates or if the event will be rescheduled.</p>
+            </div>
+            
+            <p>Thank you for your understanding, and we hope to see you at future events!</p>
+        </div>
+        <div class="footer">
+            <p>Thank you for your understanding<br>The Beesocial Event Team</p>
+        </div>
+    </div>
+</body>
+</html>
