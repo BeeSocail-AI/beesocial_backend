@@ -22,6 +22,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorators';
 import { Public } from '../common/decorators/public.decorator';
 import { User } from '../users/entities/user.entity';
+import { ParseUUIDPipe } from '@nestjs/common';
 
 @ApiTags('Events')
 @Controller('events')
@@ -30,14 +31,15 @@ import { User } from '../users/entities/user.entity';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
-  @Post()
+  @Post('register')
   @ApiOperation({ summary: 'Create a new event' })
   @ApiResponse({ status: 201, description: 'Event created successfully' })
   create(@Body() createEventDto: CreateEventDto, @CurrentUser() user: User) {
+    console.log("checking herrrrrreeeeeeeeeeeeeeeeee")
     return this.eventsService.create(createEventDto, user);
   }
 
-  @Get()
+  @Get('all-events')
   @Public()
   @ApiOperation({ summary: 'Get all public events' })
   @ApiQuery({ name: 'page', required: false, type: Number })
@@ -70,12 +72,17 @@ export class EventsController {
     return this.eventsService.getUserEvents(user);
   }
 
+  // @Get(':id')
+  // @Public()
+  // @ApiOperation({ summary: 'Get event by ID' })
+  // findOne(@Param('id') id: string) {
+  //   return this.eventsService.findOne(id);
+  // }
+
   @Get(':id')
-  @Public()
-  @ApiOperation({ summary: 'Get event by ID' })
-  findOne(@Param('id') id: string) {
-    return this.eventsService.findOne(id);
-  }
+findOne(@Param('id', new ParseUUIDPipe()) id: string) {
+  return this.eventsService.findOne(id);
+}
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update event' })

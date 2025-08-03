@@ -3,14 +3,14 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class AppService {
   getHealth(): string {
-    return 'Event Management API is running!';
+    return 'Beesocial Event Management is running!';
   }
 
   getVersion() {
     return {
-      name: 'Event Management API',
+      name: 'Beesocial Event Management Application',
       version: '1.0.0',
-      description: 'A comprehensive event management system',
+      description: 'The backend application for Beesocial',
       timestamp: new Date().toISOString(),
     };
   }

@@ -23,12 +23,14 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
+      disableErrorMessages: false, // this should be false
+      validationError: {
+        target: false,
+        value: false,
       },
     }),
   );
-
+  
   // Global prefix
   app.setGlobalPrefix('api/v1');
 
@@ -64,9 +66,9 @@ async function bootstrap() {
   await app.listen(port);
   
   logger.log(`🚀 Application is running on: http://localhost:${port}`);
-  logger.log(`📚 Swagger docs available at: http://localhost:${port}/api/docs`);
-  logger.log(`🏥 Health check: http://localhost:${port}/api/v1`);
-  logger.log(`🔐 Environment: ${configService.get('NODE_ENV') || 'development'}`);
+  // logger.log(`📚 Swagger docs available at: http://localhost:${port}/api/docs`);
+  // logger.log(`🏥 Health check: http://localhost:${port}/api/v1`);
+  // logger.log(`🔐 Environment: ${configService.get('NODE_ENV') || 'development'}`);
 }
 
 bootstrap().catch((error) => {

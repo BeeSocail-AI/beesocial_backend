@@ -32,14 +32,22 @@ export class EventsService {
   ) {}
 
   async create(createEventDto: CreateEventDto, user: User): Promise<Event> {
+    console.log('📥 Incoming createEventDto:', createEventDto);
+    console.log('👤 Current user:', user);
+
     const startDate = new Date(createEventDto.startDate);
     const endDate = new Date(createEventDto.endDate);
-    
+
+    console.log('📅 Parsed startDate:', startDate);
+    console.log('📅 Parsed endDate:', endDate);
+
     if (startDate >= endDate) {
+      console.error('❌ Validation failed: Start date is after or equal to end date');
       throw new BadRequestException('Start date must be before end date');
     }
 
     if (startDate <= new Date()) {
+      console.error('❌ Validation failed: Start date is in the past');
       throw new BadRequestException('Start date must be in the future');
     }
 
@@ -49,8 +57,18 @@ export class EventsService {
       status: createEventDto.status || EventStatus.UPCOMING,
     });
 
-    return this.eventRepository.save(event);
+    console.log('🛠️ Event entity to be saved:', event);
+
+    try {
+      const savedEvent = await this.eventRepository.save(event);
+      console.log('✅ Event saved successfully:', savedEvent);
+      return savedEvent;
+    } catch (error) {
+      console.error('❌ Error saving event to DB:', error);
+      throw error;
+    }
   }
+
 
   async findAll(
     queryDto: QueryEventDto,
